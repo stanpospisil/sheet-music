@@ -8,6 +8,9 @@
   tagline = ##f
 }
 
+%Compact A4 layout, targeted to one page.
+#(set-global-staff-size 18)
+
 % Přepis výhradně z dodaného PDF.
 % Všechny výšky jsou níže zapsány tak, jak jsou vytištěné v předloze.
 % Na konci jsou transponovány o oktávu dolů pro kytarový klíč.
