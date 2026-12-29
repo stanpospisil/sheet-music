@@ -14,7 +14,23 @@
 
 
 % Compact A4 layout, targeted to one page.
-#(set-global-staff-size 19)
+\version "2.22.2"
+\language "nederlands"
+
+\header {
+  title = "Russian Romance"
+  subtitle = "Classical guitar"
+  composer = "Alex Chudnovsky"
+  tagline = ##f
+}
+
+% Transcribed exclusively from the supplied ASCII tablature.
+% Rhythmic values and note sustain are editorial interpretations:
+% 6/8, two bass attacks per bar, upper melody held over arpeggios.
+
+
+% Compact A4 layout, targeted to one page.
+#(set-global-staff-size 18)
 
 \paper {
   #(set-paper-size "a4")
@@ -171,12 +187,62 @@ bass = {
   e,4. e,4. | % 41
 }
 
+% Chord labels inferred from bass, arpeggios and melodic notes.
+harmonies = \chordmode {
+  \time 6/8
+  e2.:m | % 1
+  a2.:m7 | % 2
+  b2.:7 | % 3
+  e2.:m | % 4
+  e2.:m | % 5
+  a2.:m7 | % 6
+  b2.:7 | % 7
+  e2.:m | % 8
+  e2.:m | % 9
+  a2.:m7 | % 10
+  b2.:7 | % 11
+  e2.:m | % 12
+  e2.:m | % 13
+  a2.:m | % 14
+  b2.:7 | % 15
+  e2.:m | % 16
+  e2.:m | % 17
+  c2.:7 | % 18
+  b2.:7 | % 19
+  e2.:m | % 20
+  e2.:m | % 21
+  c2.:7 | % 22
+  b2.:7 | % 23
+  e2.:m | % 24
+  e2.:m | % 25
+  e2.:7 | % 26
+  a2.:m | % 27
+  e2.:m | % 28
+  b2.:7 | % 29
+  e2.:m | % 30
+  e2.:m | % 31
+  e2.:m | % 32
+  e2.:m | % 33
+  e2.:m | % 34
+  a2.:m7 | % 35
+  b2.:7 | % 36
+  e2.:m | % 37
+  e2.:m | % 38
+  a2.:m | % 39
+  b2.:7 | % 40
+  e2.:m | % 41
+}
+
 \score {
-  \new Staff <<
-    \new Voice = "melody" { \global \voiceOne \melody }
-    \new Voice = "inner" { \voiceFour \arpeggios }
-    \new Voice = "bass" { \voiceTwo \bass }
+  <<
+    \new ChordNames \with {
+      \override ChordName.font-size = #-1
+    } { \harmonies }
+    \new Staff <<
+      \new Voice = "melody" { \global \voiceOne \melody }
+      \new Voice = "inner" { \voiceFour \arpeggios }
+      \new Voice = "bass" { \voiceTwo \bass }
+    >>
   >>
   \layout { indent = 0\mm }
 }
-
