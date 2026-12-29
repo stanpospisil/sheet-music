@@ -2,177 +2,218 @@
 \language "nederlands"
 
 \header {
-  title = "Suite del Recuerdo"
-  subtitle = "1. Evocación"
-  composer = "José Luis Merlín"
-  dedication = "A Atahualpa Yupanqui"
+  title = "Čajovna"
+  subtitle = "Tearoom"
+  composer = "Radim Hladík"
   tagline = ##f
 }
 
-% Přepis výhradně z dodané stránky PDF.
-% Jedna kytarová osnova; vnitřní hlasy kvůli drženým tónům a arpeggiím.
-% Prstoklady a technické značky jsou zachyceny podle čitelnosti předlohy.
+% Přepis výhradně z dodaných stran 28–31.
+% Jednohlasá melodie a akordové značky, bez tabulatury.
+% Absolutní výšky odpovídají kytarovému notovému zápisu;
+% na konci je transpozice o oktávu dolů pro kytarový klíč.
+% Vytažení strun jsou označena textem (1/2 bend, full bend).
 
-upper = {
-  \key g \major
-  \time 2/2
+melody = {
   \clef "treble_8"
-  \tempo "Tempo rubato" 2 = 52
-  \voiceOne
-  \textSpannerUp
-  \repeat volta 2 {
-    r8 b'8-3^\markup { \italic "p" } e''8-4^\markup { \italic "i" } g''8-2^\markup { \italic "m" } b''4.-1^\markup { \italic "a" } c'''8-2 | % 1
-    a''1 | % 2
-    \once \override TextSpanner.bound-details.left.text = \markup { \small "C2" } 
-    r8 b'8-0 dis''8-3 fis''8\startTextSpan a''4.-4 b''8\stopTextSpan | % 3
-    \break
-    g''1-4 | % 4
-    r8 b'8-0 e''8 fis''8-1 g''4.-2 a''8-4 | % 5
-    \once \override TextSpanner.bound-details.left.text = \markup { \small "C2" } 
-    fis''2\startTextSpan a''8-4\stopTextSpan( g''8-2) fis''8-1 e''8-0 | % 6
-    \break
-    r8 b'8-0 dis''8-4 e''8-0 fis''4.-3 g''8-4 | % 7
-  }
-  \alternative {
-    {
-      e''1 | % 8
-    }
-    {
-      e''1 | % 9
-    }
-  }
-  \repeat volta 2 {
-    \break
-    r8 e''8 gis''8-1 b''8-4 d'''4.-4 e'''8-4 | % 10
-    c'''1-1 | % 11
-    \once \override TextSpanner.bound-details.left.text = \markup { \small "C7" } 
-    r8\startTextSpan d''!8 fis''8 a''8-4 c'''4.-2 d'''8-4 | % 12
-    \break
-    b''2 s2 | % 13
-    r8 c''8-4 e''8-3 g''8-2 b''4. c'''8-2\stopTextSpan | % 14
-    \once \override TextSpanner.bound-details.left.text = \markup { \small "C5" } 
-    a''2\startTextSpan a''8 fis''4.\stopTextSpan | % 15
-    \break
-    \once \override TextSpanner.bound-details.left.text = \markup { \small "C7" } 
-    r8 b'8-0 dis''8-4 fis''!8-3 g''4.-3\startTextSpan fis''8\stopTextSpan | % 16
-  }
-  \alternative {
-    {
-      e''1 | % 17
-    }
-    {
-      e''1 | % 18
-    }
-  }
-  \oneVoice
-  <e b e' g' b' e''>1\arpeggio\fermata\pp | % 19
+  \key c \major
+  \time 4/4
+  \tempo 4 = 108
+  \partial 2
+  d'''8( e'''8) d'''8( e'''8) | % 1
+  a''2 a''8( b''8) a''8( b''8) | % 2
+  e''2 e''8( fis''8) e''8( fis''8) | % 3
+  b'1 | % 4
+  r2 c'''8 d'''8 c'''8 d'''8 | % 5
+  \break
+  g''2 g''8 a''8 g''8 a''8 | % 6
+  d''2 d''8( e''8) d''8( e''8) | % 7
+  a'1 | % 8
+  r2 a'8 gis'8 a'8 b'8 | % 9
+  \break
+  c''2 c''8 b'8 c''8 d''8 | % 10
+  e''2 e''8 dis''8 e''8 fis''8 | % 11
+  g''2 g''8 fis''8 g''8 a''8 | % 12
+  b''2 b''8( cis'''8) b''8( cis'''8) | % 13
+  \break
+  fis''2 fis''8 gis''8 fis''8 gis''8 | % 14
+  cis''2 cis''8 dis''8 cis''8 dis''8 | % 15
+  gis'2 r8 gis'16( ais'16 b'16 cis''16 ais'16 b'16 | % 16
+  gis'8) r8 r4 a''8 b''8 a''8 b''8 | % 17
+  \break
+  e''4. e''8 g''8^\markup { \small "1/2 bend" }( fis''8) e''8 d''8 | % 18
+  b'2 d''8^\markup { \small "1/2 bend" }( cis''8) b'8 a'8 | % 19
+  fis'2 r8 fis'16( gis'16 a'16 b'16 gis'16 a'16 | % 20
+  fis'4) r4 fis'8 eis'8 fis'8 gis'8 | % 21
+  \break
+  a'4. e'8 a'8 gis'8 a'8 b'8 | % 22
+  cis''2 cis''8 bis'8 cis''8 dis''8 | % 23
+  e''4. b'8 e''8 dis''8 e''8 fis''8 | % 24
+  gis''2 \ottava #1 gis'''8( ais'''8) gis'''8( ais'''8) | % 25
+  \break
+  \key ees \minor
+  ees'''2 ees'''8( f'''8) ees'''8( f'''8) | % 26
+  bes''2 bes''8( c'''8) bes''8( c'''8) | % 27
+  f''1 | % 28
+  r2 ges'''8( aes'''8) ges'''8( aes'''8) | % 29
+  \break
+  \key e \major
+  cis'''2 e'''8^\markup { \small "1/2 bend" }( dis'''8) cis'''8 b''8 | % 30
+  gis''2 b''8^\markup { \small "1/2 bend" }( ais''8) gis''8 fis''8 | % 31
+  dis''1( | % 32
+  \ottava #0
+  dis'2) dis'8 d'8 dis'8 eis'8 | % 33
+  \break
+  fis'8 cis'8 fis'8 gis'8 fis'4. gis'8 | % 34
+  ais'8 eis'8 ais'8 bis'8 ais'8 gis'8 ais'8 bis'8 | % 35
+  cis''8 gis'8 cis''8 dis''8 cis''4-- dis''4-- | % 36
+  \key c \minor
+  f''2 \ottava #1 f'''8( g'''8) f'''8( g'''8) | % 37
+  \break
+  c'''2 r8 c'''16( d'''16 ees'''16^\markup { \small "full bend" } f'''16 f'''8~ | % 38
+  f'''4. ees'''8) d'''8 c'''8 d'''4 | % 39
+  d''1~ | % 40
+  d''2 bes''8( c'''8) bes''8( c'''8) | % 41
+  \break
+  bes''4.( bes''16 c'''16 des'''8^\markup { \small "1/2 bend" } c'''16 bes''16 aes''16 bes''16 aes''16 f''16)~ | % 42
+  f''4. f''16 g''16 aes''16^\markup { \small "1/2 bend" } aes''8.^\markup { \small "1/2 bend" } r16 g''16 f''16 ees''16 | % 43
+  \ottava #0
+  c''4 r8 c''16( d''16 ees''16 f''16 g''16 aes''16 g''16 f''16 ees''16 d''16) | % 44
+  c''2 c'8 b8 c'8 d'8 | % 45
+  \break
+  ees'2 ees'8 d'8 ees'8 f'8 | % 46
+  g'2 g'8 fis'8 g'8 a'8 | % 47
+  bes'2 bes'8 a'8 bes'8 c''8 | % 48
+  d''2 d'''8( e'''8) d'''8( e'''8) | % 49
+  \break
+  \key c \major
+  a''2 a''8 b''8 a''8 b''8 | % 50
+  e''2 e''8( fis''8) e''8( fis''8) | % 51
+  b'1 | % 52
+  r2 c'''8( d'''8) c'''8( d'''8) | % 53
+  \break
+  \key bes \major
+  g''4. g''8 bes''8^\markup { \small "1/2 bend" }( a''8) g''8 f''8 | % 54
+  d''4. d''8 f''8^\markup { \small "1/2 bend" }( e''8) d''8 c''8 | % 55
+  a'1 | % 56
+  r2 a8 gis8 a8 b8 | % 57
+  \break
+  \key c \major
+  c'8 gis8 c'8 d'8 c'4. d'8 | % 58
+  e'8 b8 e'8 fis'8 e'8 ees'8 e'8 fis'8 | % 59
+  g'8 d'8 g'8 a'8 g'4-- a'4-- | % 60
+  b'1~ | % 61
+  b'2 b''8-. cis'''8-. b''8-. cis'''8-. | % 62
+  \break
+  \key a \major
+  fis''2 fis''8-. gis''8-. fis''8-. gis''8-. | % 63
+  cis''2 cis''8-. dis''8-. cis''8-. dis''8-. | % 64
+  gis'1 | % 65
+  r2 a''8-. b''8-. a''8-. b''8-. | % 66
+  \break
+  \key e \minor
+  e''4 r16 e''16 fis''16^\markup { \small "1/2 bend" }( g''16~ g''8 fis''16) e''16 d''16^\markup { \small "full bend" }( e''16 d''16) b'16 | % 67
+  b'4 r8 b'16 cis''16 d''16^\markup { \small "1/2 bend" } d''8.^\markup { \small "1/2 bend" } r16 cis''16 b'16 a'16 | % 68
+  fis'4 r8 fis'16( gis'16 a'16 b'16 cis''16 d''16 cis''16 b'16 a'16 gis'16) | % 69
+  \break
+  fis'2 fis'8 eis'8 fis'8 gis'8 | % 70
+  a'4. e'8 a'8 gis'8 a'8 b'8 | % 71
+  \break
+  cis''2 cis''8 bis'8 cis''8 dis''8 | % 72
+  e''2 e''8 dis''8 e''8 fis''8^\markup { \small "full bend" } | % 73
+  gis''2 \ottava #1 gis'''8( ais'''8) gis'''8( ais'''8) | % 74
+  \break
+  dis'''1\fermata^\markup { \italic "ritardando" } | % 75
+  r4 dis'''8 eis'''8^\markup { \small "1/2 bend" }( fis'''8 eis'''8) dis'''8 cis'''8 | % 76
+  dis'''1\fermata | % 77
+  \ottava #0
   \bar "|."
 }
 
-inner = {
-  \voiceThree
-  \textSpannerUp
-  \repeat volta 2 {
-    \voiceFour
-    s1 | % 1
-    \voiceThree
-    \once \override TextSpanner.bound-details.left.text = \markup { \small "MC5" } 
-    r8\startTextSpan a'8-3 c''8 e''8 g'8-- c''8 e''8 g'8--\stopTextSpan | % 2
-    \voiceFour
-    s2 r8 fis'8 dis''8 r8 | % 3
-    \voiceThree
-    r8 e'8-3-- g'8 b'8 dis'8-1-- g'8 b'8 dis'8-- | % 4
-    \voiceFour
-    s2 r8 g'8 b'4 | % 5
-    \voiceFour
-    r8 b'8 d''8-4 e''8-0 s2 | % 6
-    \voiceFour
-    s2 r8 a'8-2 b'4 | % 7
-  }
-  \alternative {
-    {
-      \voiceThree
-      r8 b8 e'8 g'8 b'8 g'8 e'8 b8 | % 8
-    }
-    {
-      \voiceThree
-      r8 b8 e'8 g'8 b'8 g'8 e'8--_\markup { \italic "cresc." } ees'8-- | % 9
-    }
-  }
-  \repeat volta 2 {
-    \voiceFour
-    s2 r8 b'8-2 gis''4-3 | % 10
-    \voiceFour
-    r8 c''8-3 e''8-4 a''8-4 r8 e''8 <a'' c'''>8 g'8 | % 11
-    \voiceFour
-    s2 r8 d''8 a''4 | % 12
-    \voiceFour
-    r8 b'8-3 d''8 g''8-2 r8 b'8 <d'' g'' b''>8 fis'8 | % 13
-    \voiceFour
-    s2 r8 c''8 e''4 | % 14
-    \voiceFour
-    r8 b'8-3 d''8 f''8-2 s2 | % 15
-    \voiceFour
-    s2 r8 a'8 dis''4-2 | % 16
-  }
-  \alternative {
-    {
-      \voiceThree
-      r8 b8-2 e'8-3 g'8 b'8 g'8 e'8--_\markup { \italic "cresc." } ees'8-- | % 17
-    }
-    {
-      \voiceThree
-      r8 b8_\markup { \italic "rit. dim." } e'8 g'8 b'8 g'8 e'8 b8 | % 18
-    }
-  }
-  \voiceFour
-  s1 | % 19
-}
-
-bass = {
-  \voiceTwo
-  \repeat volta 2 {
-    e1\mp | % 1
-    a1 | % 2
-    fis'2-2 b2 | % 3
-    e1 | % 4
-    d'!2-- cis'2-3 | % 5
-    c'2-2 s2 | % 6
-    b2-2 dis'2-1 | % 7
-  }
-  \alternative {
-    {
-      e1 | % 8
-    }
-    {
-      e1 | % 9
-    }
-  }
-  \repeat volta 2 {
-    d'!2-- e2 | % 10
-    a2\f g'!4.-3 g'8 | % 11
-    fis'!1-3 | % 12
-    g'2-4 fis'2-4 | % 13
-    e'1\p | % 14
-    f'2-4~ f'4 f'8-4-- e'8-3-- | % 15
-    dis'2-2 b2 | % 16
-  }
-  \alternative {
-    {
-      e1 | % 17
-    }
-    {
-      e1 | % 18
-    }
-  }
-  s1 | % 19
+harmony = \chordmode {
+  s2 | % 1
+  a1:m | % 2
+  e1:m | % 3
+  b1:m | % 4
+  s1 | % 5
+  g1:m | % 6
+  d1:m | % 7
+  a1:m | % 8
+  s1 | % 9
+  c1 | % 10
+  e1 | % 11
+  g1 | % 12
+  b1 | % 13
+  fis1:m | % 14
+  cis1:m | % 15
+  gis1:m | % 16
+  s1 | % 17
+  e1:m | % 18
+  b1:m | % 19
+  fis1:m | % 20
+  s1 | % 21
+  a1 | % 22
+  cis1 | % 23
+  e1 | % 24
+  gis1 | % 25
+  ees1:m | % 26
+  bes1:m | % 27
+  f1 | % 28
+  s1 | % 29
+  cis1:m | % 30
+  gis1:m | % 31
+  dis1:m | % 32
+  s1 | % 33
+  fis1 | % 34
+  ais1 | % 35
+  cis1 | % 36
+  eis1 | % 37
+  c1:m | % 38
+  g1:m | % 39
+  d1:m | % 40
+  s1 | % 41
+  bes1:m | % 42
+  f1:m | % 43
+  c1:m | % 44
+  s1 | % 45
+  ees1 | % 46
+  g1 | % 47
+  bes1 | % 48
+  d1 | % 49
+  a1:m | % 50
+  e1:m | % 51
+  b1:m | % 52
+  s1 | % 53
+  g1:m | % 54
+  d1:m | % 55
+  a1:m | % 56
+  s1 | % 57
+  c1 | % 58
+  e1 | % 59
+  g1 | % 60
+  b1 | % 61
+  s1 | % 62
+  fis1:m | % 63
+  cis1:m | % 64
+  gis1:m | % 65
+  s1 | % 66
+  e1:m | % 67
+  b1:m | % 68
+  fis1:m | % 69
+  fis1:m | % 70
+  a1 | % 71
+  cis1 | % 72
+  e1 | % 73
+  gis1 | % 74
+  e1 | % 75
+  b1 | % 76
+  dis1 | % 77
 }
 
 \score {
-  \new Staff <<
-    \new Voice = "upper" { \transpose c c, \upper }
-    \new Voice = "inner" { \transpose c c, \inner }
-    \new Voice = "bass" { \transpose c c, \bass }
+  <<
+    \new ChordNames { \harmony }
+    \new Staff { \transpose c c, \melody }
   >>
   \layout { }
 }
